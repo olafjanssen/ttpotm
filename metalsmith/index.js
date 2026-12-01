@@ -2,7 +2,7 @@ var Metalsmith = require("metalsmith");
 var markdown = require("metalsmith-markdown");
 var collections = require("metalsmith-collections");
 var layouts = require("metalsmith-layouts");
-var permalinks = require("metalsmith-permalinks");
+var permalinks = require("@metalsmith/permalinks");
 var paths = require("metalsmith-paths");
 var dateFormatter = require("metalsmith-date-formatter");
 var sitemap = require("metalsmith-sitemap");
@@ -64,9 +64,19 @@ Metalsmith(__dirname)
   )
   .use(
     permalinks({
-      pattern: ":dir/:basename",
+      pattern: ":dirname?/:basename",
+      trailingSlash: true,
     }),
   )
+  // @metalsmith/permalinks sets `permalink` but not `path`; the layouts use
+  // {{ path }} as a string, so derive it from the permalink (without trailing /).
+  .use((files) => {
+    Object.keys(files).forEach((file) => {
+      if (typeof files[file].permalink === "string") {
+        files[file].path = files[file].permalink.replace(/\/+$/, "");
+      }
+    });
+  })
   .use(alias({ netlify: false }))
   .use(
     sitemap({
