@@ -6,7 +6,7 @@ cover: "img/novel/novel.svg"
 category: novels
 human_status: "Filling plot gaps"
 state: editing
-order: 4
+order: 7
 ---
 
 More information about this story soon.

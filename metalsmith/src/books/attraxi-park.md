@@ -4,7 +4,7 @@ title: "Attraxi Park"
 thumb: "img/novel/novel.svg"
 cover: "img/novel/novel.svg"
 category: novels
-human_status: "Final draft"
+human_status: "Almost ready"
 state: editing
 order: 3
 ---

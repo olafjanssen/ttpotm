@@ -6,7 +6,7 @@ cover: "img/novel/novel.svg"
 category: novels
 human_status: "First draft"
 state: first draft
-order: 6
+order: 4
 ---
 
 More information about this story soon.
